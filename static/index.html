@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SéanceDB — Spirit Diagnostics</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.11.0/sql-wasm.js"></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="title-bar">
+    <div>
+      <p class="eyebrow">THE UNIVERSITY'S MOST HAUNTED WORKBENCH</p>
+      <h1>SÉANCEDB</h1>
+      <p class="subtitle">WASM SQLite × Victorian Spirit Diagnostics</p>
+    </div>
+    <div class="header-actions">
+      <span id="wasm-status" class="status-pill" role="status">WASM: AWAKENING</span>
+      <button id="btn-audio" class="audio-button" type="button" aria-pressed="true">Audio: ON</button>
+    </div>
+  </header>
+
+  <main class="workbench-grid">
+    <section class="board-panel" aria-label="Ouija board diagnostics">
+      <div class="spirit-strip">
+        <div>
+          <span class="strip-label">LIVE SPIRIT TRANSCRIPT</span>
+          <output id="spirit-transcript" aria-live="polite">AWAITING A QUESTION…</output>
+        </div>
+        <span id="risk-badge" class="risk-badge safe">SAFE</span>
+      </div>
+
+      <svg id="ouija-board" viewBox="0 0 1000 650" role="img" aria-labelledby="board-title board-description">
+        <title id="board-title">SéanceDB Ouija board</title>
+        <desc id="board-description">A Victorian ouija board whose letters light up as a SQL query is diagnosed.</desc>
+        <defs>
+          <radialGradient id="mahogany-grain" cx="50%" cy="42%" r="80%">
+            <stop offset="0%" stop-color="#76502d"/>
+            <stop offset="48%" stop-color="#3e2519"/>
+            <stop offset="100%" stop-color="#170d0a"/>
+          </radialGradient>
+          <linearGradient id="brass-stroke" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#fff0a4"/>
+            <stop offset="28%" stop-color="#b78125"/>
+            <stop offset="62%" stop-color="#f2cf66"/>
+            <stop offset="100%" stop-color="#8b5a19"/>
+          </linearGradient>
+          <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <pattern id="wood-lines" width="120" height="44" patternUnits="userSpaceOnUse">
+            <path d="M0 20 Q30 4 60 20 T120 20 M0 35 Q32 20 70 35 T120 35" fill="none" stroke="#bc7d42" stroke-opacity=".16" stroke-width="3"/>
+          </pattern>
+        </defs>
+
+        <rect class="board-frame" x="25" y="22" width="950" height="606" rx="58"/>
+        <rect class="board-inner" x="43" y="40" width="914" height="570" rx="43"/>
+        <rect class="board-woodgrain" x="43" y="40" width="914" height="570" rx="43"/>
+        <path class="ornate-border" d="M95 120 C55 90 85 58 142 82 M905 120 C945 90 915 58 858 82 M95 530 C55 560 85 592 142 568 M905 530 C945 560 915 592 858 568"/>
+        <path class="ornate-border thin" d="M92 145 Q120 132 148 145 M852 145 Q880 132 908 145 M92 507 Q120 520 148 507 M852 507 Q880 520 908 507"/>
+
+        <g class="celestial sun" aria-hidden="true" transform="translate(105 103)">
+          <circle r="23"/><path d="M0-39V-30 M0 30V39 M-39 0H-30 M30 0H39 M-28-28L-21-21 M21 21L28 28 M28-28L21-21 M-21 21L-28 28"/>
+          <circle r="11"/>
+        </g>
+        <g class="celestial moon" aria-hidden="true" transform="translate(895 103)">
+          <path d="M12-27 A30 30 0 1 0 22 28 A25 25 0 1 1 12-27Z"/>
+          <circle cx="-9" cy="-8" r="2.5"/><circle cx="-3" cy="10" r="2"/>
+        </g>
+        <text class="board-kicker" x="500" y="154">THE VEIL IS THIN</text>
+
+        <g class="letter-field">
+          <text class="board-token word-token" data-token="YES" x="240" y="104">YES</text>
+          <text class="board-token word-token" data-token="NO" x="760" y="104">NO</text>
+
+          <text class="board-token" data-token="A" x="140" y="273">A</text><text class="board-token" data-token="B" x="200" y="256.1">B</text><text class="board-token" data-token="C" x="260" y="243.1">C</text><text class="board-token" data-token="D" x="320" y="234">D</text><text class="board-token" data-token="E" x="380" y="226.2">E</text><text class="board-token" data-token="F" x="440" y="222.3">F</text><text class="board-token" data-token="G" x="500" y="221">G</text><text class="board-token" data-token="H" x="560" y="222.3">H</text><text class="board-token" data-token="I" x="620" y="226.2">I</text><text class="board-token" data-token="J" x="680" y="234">J</text><text class="board-token" data-token="K" x="740" y="243.1">K</text><text class="board-token" data-token="L" x="800" y="256.1">L</text><text class="board-token" data-token="M" x="860" y="273">M</text>
+          <text class="board-token" data-token="N" x="140" y="364">N</text><text class="board-token" data-token="O" x="200" y="347.1">O</text><text class="board-token" data-token="P" x="260" y="334.1">P</text><text class="board-token" data-token="Q" x="320" y="325">Q</text><text class="board-token" data-token="R" x="380" y="317.2">R</text><text class="board-token" data-token="S" x="440" y="313.3">S</text><text class="board-token" data-token="T" x="500" y="312">T</text><text class="board-token" data-token="U" x="560" y="313.3">U</text><text class="board-token" data-token="V" x="620" y="317.2">V</text><text class="board-token" data-token="W" x="680" y="325">W</text><text class="board-token" data-token="X" x="740" y="334.1">X</text><text class="board-token" data-token="Y" x="800" y="347.1">Y</text><text class="board-token" data-token="Z" x="860" y="364">Z</text>
+          <text class="board-token number-token" data-token="1" x="200" y="455">1</text><text class="board-token number-token" data-token="2" x="266.6666666666667" y="455">2</text><text class="board-token number-token" data-token="3" x="333.33333333333337" y="455">3</text><text class="board-token number-token" data-token="4" x="400" y="455">4</text><text class="board-token number-token" data-token="5" x="466.66666666666663" y="455">5</text><text class="board-token number-token" data-token="6" x="533.3333333333334" y="455">6</text><text class="board-token number-token" data-token="7" x="600" y="455">7</text><text class="board-token number-token" data-token="8" x="666.6666666666667" y="455">8</text><text class="board-token number-token" data-token="9" x="733.3333333333333" y="455">9</text><text class="board-token number-token" data-token="0" x="800" y="455">0</text>
+          <text class="board-token goodbye-token" data-token="GOODBYE" x="500" y="559">GOODBYE</text>
+        </g>
+
+        <g id="planchette" transform="translate(500, 559)" aria-label="Planchette pointer">
+          <path class="planchette-shadow" d="M0-76 C52-42 66 26 0 78 C-66 26-52-42 0-76Z"/>
+          <path class="planchette-body" d="M0-70 C47-38 60 22 0 70 C-60 22-47-38 0-70Z"/>
+          <path class="planchette-inlay" d="M0-55 C31-28 39 17 0 53 C-39 17-31-28 0-55Z"/>
+          <circle class="scrying-lens" r="24"/>
+          <circle class="lens-shine" cx="-7" cy="-8" r="7"/>
+          <path class="pointer-tip" d="M0-83 L-8-62 L8-62Z"/>
+        </g>
+      </svg>
+    </section>
+
+    <section class="console-panel" aria-label="SQLite console">
+      <div class="console-heading">
+        <p class="eyebrow">BROWSER-BOUND NECROMANCY</p>
+        <h2>SQLite Séance Console</h2>
+      </div>
+      <div class="dataset-controls">
+        <button id="btn-load-sample" class="primary-button" type="button">Summon Haunted Lab DB</button>
+        <label class="file-button" for="csv-upload">Offer CSV<span>↟</span></label>
+        <input id="csv-upload" type="file" accept=".csv" hidden>
+        <span id="active-table-name" class="table-indicator">NO TABLE SUMMONED</span>
+      </div>
+      <div id="schema-badges" class="schema-badges" aria-label="Active schema"></div>
+      <div id="preset-queries" class="preset-queries" aria-label="Preset queries"></div>
+
+      <label class="editor-label" for="sql-editor">QUERY INCANTATION</label>
+      <textarea id="sql-editor" rows="5" spellcheck="false" placeholder="SELECT * FROM haunted_lab WHERE resolved = 0;"></textarea>
+      <button id="btn-run-sql" class="primary-button run-button" type="button">Consult the Spirits <span>(Ctrl+Enter)</span></button>
+
+      <aside id="diagnostic-warnings" class="diagnostic-warnings" aria-live="polite">
+        <strong>THE VEIL AWAITS</strong><span>Load a dataset, then consult the spirits.</span>
+      </aside>
+      <div id="results-container" class="results-container" tabindex="0" aria-label="SQL query results">
+        <p class="empty-results">No spectral results yet.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
