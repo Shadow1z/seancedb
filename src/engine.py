@@ -3,7 +3,7 @@
 This module deliberately depends only on Python's standard library so it can be
 used by the API, tests, and local data-import scripts alike.
 """
-
+  
 from __future__ import annotations
 
 import csv

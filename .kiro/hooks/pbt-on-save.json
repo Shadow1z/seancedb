@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "pbt-on-save",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "command",
+        "command": ".\\.venv\\Scripts\\python.exe -m pytest tests/test_properties.py -v"
+      },
+      "description": "Automatically executes Hypothesis property-based tests whenever src/engine.py is saved.",
+      "matcher": "engine\\.py$",
+      "enabled": true
+    }
+  ]
+}
