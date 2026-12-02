@@ -1,4 +1,4 @@
-"""Deterministic helpers for the Haunted University Server Room.
+﻿"""Deterministic helpers for the Haunted University Server Room.
 
 This module deliberately depends only on Python's standard library so it can be
 used by the API, tests, and local data-import scripts alike.
@@ -111,7 +111,10 @@ def infer_csv_schema(headers: list[str], rows: list[list[str]]) -> list[dict[str
     for index, raw_header in enumerate(headers):
         clean_name = sanitize_identifier(raw_header, index)
         if clean_name in used_names:
-            clean_name = f"{clean_name}_{index}"
+            suffix = index
+            while f"{clean_name}_{suffix}" in used_names:
+                suffix += 1
+            clean_name = f"{clean_name}_{suffix}"
         used_names.add(clean_name)
 
         values = [row[index] for row in rows if index < len(row) and row[index] != ""]
@@ -190,11 +193,11 @@ def _sql_code_without_comments_or_literals(sql: str) -> tuple[str, list[str]]:
     return "".join(output), warnings
 
 
-def _spirit_message(risk_level: str, is_valid: bool) -> str:
-    if not is_valid:
-        return "SPIRITS REJECT THE QUERY"
-    if risk_level == "FORBIDDEN":
+def _spirit_message(risk_level: str, has_forbidden_keyword: bool) -> str:
+    if has_forbidden_keyword:
         return "FORBIDDEN RITUAL DETECTED"
+    if risk_level == "FORBIDDEN":
+        return "SPIRITS REJECT THE QUERY"
     if risk_level == "CAUTION":
         return "CAUTION PROCEED CAREFULLY"
     return "QUERY ACCEPTED"
@@ -242,11 +245,11 @@ def analyze_sql_query(sql: str) -> dict:
     warnings.extend(f"Forbidden keyword detected: {keyword}." for keyword in found_forbidden)
     warnings.extend(f"Mutating keyword detected: {keyword}." for keyword in found_mutating)
 
-    is_valid = not any(
+    is_valid = not found_forbidden and not any(
         warning.startswith("Unbalanced") or warning.startswith("Multiple")
         for warning in warnings
     )
-    if found_forbidden or not is_valid:
+    if not is_valid:
         risk_level, verdict_token = "FORBIDDEN", "NO"
     elif found_mutating:
         risk_level, verdict_token = "CAUTION", "YES"
@@ -257,7 +260,7 @@ def analyze_sql_query(sql: str) -> dict:
         "is_valid": is_valid,
         "risk_level": risk_level,
         "verdict_token": verdict_token,
-        "spirit_message": _spirit_message(risk_level, is_valid),
+        "spirit_message": _spirit_message(risk_level, bool(found_forbidden)),
         "warnings": warnings,
     }
 

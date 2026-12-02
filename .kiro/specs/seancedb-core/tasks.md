@@ -13,32 +13,32 @@ Implement the full SéanceDB stack in six incremental steps: Python environment 
   - Verify `pytest` discovers zero tests and exits successfully.
   - _Requirements: 4.2_
 
-- [ ] 2. Implement `src/engine.py` deterministic functions
-  - [ ] 2.1 Add `BOARD_COORDS` constant
+- [x] 2. Implement `src/engine.py` deterministic functions
+  - [x] 2.1 Add `BOARD_COORDS` constant
     - Define a module-level `dict[str, tuple[float, float]]` mapping every Board_Token (A–Z, 0–9, `"YES"`, `"NO"`, `"GOODBYE"`, `" "`) to an `(x, y)` pair with both values in `[0.0, 100.0]`.
     - _Requirements: 3.1, 3.2_
 
-  - [ ] 2.2 Implement `parse_csv_content`
+  - [x] 2.2 Implement `parse_csv_content`
     - Parse a raw CSV string; return `{"headers": list[str], "rows": list[list[str]], "column_count": int, "row_count": int}`.
     - Raise `ValueError` on an empty CSV (no header row) or on a row whose column count mismatches the header.
     - Apply column-name sanitization: replace characters outside `[A-Za-z0-9_]` with `_`, then append `_N` suffixes to deduplicate.
     - Pure function — no I/O.
     - _Requirements: 1.1, 1.2, 1.3, 1.4_
 
-  - [ ] 2.3 Implement `infer_csv_schema`
+  - [x] 2.3 Implement `infer_csv_schema`
     - Accept raw string rows (excluding header); return `list[{"name": str, "type": "INTEGER"|"REAL"|"TEXT"}]`.
     - Type-inference priority: all non-empty values parse as `int` → INTEGER; else all parse as `float` → REAL; else TEXT.
     - Pure function — no I/O.
     - _Requirements: 1.1, 1.3_
 
-  - [ ] 2.4 Implement `analyze_sql_query`
+  - [x] 2.4 Implement `analyze_sql_query`
     - Return `{"risk_level": "SAFE"|"CAUTION"|"FORBIDDEN", "verdict": "YES"|"NO"|"GOODBYE", "issues": list[str]}`.
     - Detect: empty query (CAUTION/NO), stacked statements (CAUTION/NO), unbalanced quotes or parentheses (CAUTION/NO), destructive keywords DROP/TRUNCATE/ALTER/ATTACH (FORBIDDEN/GOODBYE), query length > 10 000 characters (CAUTION/NO).
     - FORBIDDEN takes precedence over CAUTION. Collect all matching issues.
     - Pure function — no I/O.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-  - [ ] 2.5 Implement `text_to_board_path`
+  - [x] 2.5 Implement `text_to_board_path`
     - Uppercase the input; map each character to a Board_Token (unmappable → space); look up coordinates from `BOARD_COORDS`; append a GOODBYE waypoint.
     - Empty string input returns a single-element list containing only the GOODBYE waypoint.
     - Return `list[{"token": str, "x": float, "y": float}]`.
