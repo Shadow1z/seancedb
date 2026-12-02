@@ -1,6 +1,6 @@
-# SéanceDB Engineering Standards
-
-1. **Stack:** Python 3.11+ FastAPI backend (`main.py` + `src/engine.py`) serving zero-bundler Vanilla HTML/CSS/JS (`static/`) with `sql.js` WebAssembly SQLite.
-2. **Zero Paid Dependencies:** Never add external LLM APIs, cloud DBs, or copyrighted audio assets. All sound effects must use the browser Web Audio API.
-3. **Pure Deterministic Core:** Keep CSV schema inference, SQL static risk/syntax diagnostics, and normalized `[0.0, 100.0]` Ouija board coordinate pathfinding as pure functions in `src/engine.py` so `hypothesis` property-based tests can verify them deterministically.
-4. **Scope Guardrail:** Do not modify `static/` files during backend or test tasks. Keep responses concise.
+# SéanceDB Engineering & Hackathon Standards (Kiro-First Build)
+- **Architecture:** Python 3.11+ FastAPI backend (`main.py` + `src/engine.py`) serving a zero-bundler Vanilla HTML5/CSS3/JS frontend (`static/`) with `sql.js` WebAssembly SQLite.
+- **Zero External Paid Dependencies:** Never introduce external LLM APIs, cloud database credentials, or copyrighted audio files. All sound effects must be synthesized procedurally via the browser Web Audio API.
+- **Deterministic Core (`src/engine.py`):** Keep CSV schema inference, SQL static risk/syntax diagnostics, and normalized `[0.0, 100.0]` Ouija board coordinate pathfinding as pure functions in `src/engine.py` so `hypothesis` property-based tests in `tests/test_properties.py` verify them deterministically.
+- **UI & SVG Standards (`static/`):** Use semantic HTML, vanilla CSS with Victorian mahogany/brass/parchment styling (`#0d0a08`, `#1a1410`, `#d4af37`, `#f3e7d3`), and clean `requestAnimationFrame` SVG kinematics. Ensure all dynamic table rendering uses `textContent` (no `innerHTML` injection of CSV cells).
+- **Spec-Driven Discipline:** Follow `.kiro/specs/seancedb-core/` tasks sequentially and update `tasks.md` checkboxes as each task completes.

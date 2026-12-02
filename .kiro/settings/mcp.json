@@ -1,0 +1,17 @@
+﻿{
+  "mcpServers": {
+    "seancedb-sqlite": {
+      "command": "C:\\Users\\Saleh\\OneDrive\\Documents\\Personal\\Uni\\KIROICE\\Testing\\seancedb\\.venv\\Scripts\\mcp-server-sqlite.exe",
+      "args": [
+        "--db-path",
+        "C:\\Users\\Saleh\\OneDrive\\Documents\\Personal\\Uni\\KIROICE\\Testing\\seancedb\\data\\dev_seance.db"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "read_query",
+        "list_tables",
+        "describe_table"
+      ]
+    }
+  }
+}
