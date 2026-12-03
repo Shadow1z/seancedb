@@ -1,120 +1,268 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SéanceDB — Spirit Diagnostics</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SéanceDB — WASM SQLite × Victorian Spirit Diagnostics</title>
+  <link rel="stylesheet" href="/static/style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.11.0/sql-wasm.js"></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
-  <header class="title-bar">
-    <div>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand-block">
       <p class="eyebrow">THE UNIVERSITY'S MOST HAUNTED WORKBENCH</p>
-      <h1>SÉANCEDB</h1>
-      <p class="subtitle">WASM SQLite × Victorian Spirit Diagnostics</p>
+      <h1 class="site-title">SÉANCEDB</h1>
+      <p class="site-subtitle">WASM SQLite &times; Victorian Spirit Diagnostics</p>
     </div>
-    <div class="header-actions">
-      <span id="wasm-status" class="status-pill" role="status">WASM: AWAKENING</span>
-      <button id="btn-audio" class="audio-button" type="button" aria-pressed="true">Audio: ON</button>
+
+    <div class="header-controls">
+      <span id="wasm-status" class="status-pill status-loading" role="status">WASM: INITIALIZING</span>
+      <button id="btn-audio" type="button" class="btn-ghost" aria-pressed="true">Audio: ON</button>
     </div>
   </header>
 
   <main class="workbench-grid">
-    <section class="board-panel" aria-label="Ouija board diagnostics">
-      <div class="spirit-strip">
-        <div>
-          <span class="strip-label">LIVE SPIRIT TRANSCRIPT</span>
-          <output id="spirit-transcript" aria-live="polite">AWAITING A QUESTION…</output>
+    <!-- LEFT PANEL: VICTORIAN OUIJA BOARD -->
+    <section class="panel board-panel" aria-label="Spirit Ouija Board">
+      <div class="transcript-bar">
+        <div class="transcript-copy">
+          <span class="micro-label">LIVE SPIRIT TRANSCRIPT</span>
+          <div id="spirit-transcript" class="transcript-text" aria-live="polite">AWAITING INCANTATION...</div>
         </div>
-        <span id="risk-badge" class="risk-badge safe">SAFE</span>
+        <span id="risk-badge" class="risk-badge risk-neutral">DORMANT</span>
       </div>
 
-      <svg id="ouija-board" viewBox="0 0 1000 650" role="img" aria-labelledby="board-title board-description">
-        <title id="board-title">SéanceDB Ouija board</title>
-        <desc id="board-description">A Victorian ouija board whose letters light up as a SQL query is diagnosed.</desc>
-        <defs>
-          <radialGradient id="mahogany-grain" cx="50%" cy="42%" r="80%">
-            <stop offset="0%" stop-color="#76502d"/>
-            <stop offset="48%" stop-color="#3e2519"/>
-            <stop offset="100%" stop-color="#170d0a"/>
-          </radialGradient>
-          <linearGradient id="brass-stroke" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stop-color="#fff0a4"/>
-            <stop offset="28%" stop-color="#b78125"/>
-            <stop offset="62%" stop-color="#f2cf66"/>
-            <stop offset="100%" stop-color="#8b5a19"/>
-          </linearGradient>
-          <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="5" result="blur"/>
-            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-          <pattern id="wood-lines" width="120" height="44" patternUnits="userSpaceOnUse">
-            <path d="M0 20 Q30 4 60 20 T120 20 M0 35 Q32 20 70 35 T120 35" fill="none" stroke="#bc7d42" stroke-opacity=".16" stroke-width="3"/>
-          </pattern>
-        </defs>
+      <div class="board-stage">
+        <svg id="ouija-board" viewBox="0 0 1000 650" role="img" aria-label="Victorian Ouija Spirit Board">
+          <defs>
+            <radialGradient id="mahoganyGrad" cx="50%" cy="46%" r="65%">
+              <stop offset="0%" stop-color="#332216" />
+              <stop offset="65%" stop-color="#21150d" />
+              <stop offset="100%" stop-color="#140c07" />
+            </radialGradient>
 
-        <rect class="board-frame" x="25" y="22" width="950" height="606" rx="58"/>
-        <rect class="board-inner" x="43" y="40" width="914" height="570" rx="43"/>
-        <rect class="board-woodgrain" x="43" y="40" width="914" height="570" rx="43"/>
-        <path class="ornate-border" d="M95 120 C55 90 85 58 142 82 M905 120 C945 90 915 58 858 82 M95 530 C55 560 85 592 142 568 M905 530 C945 560 915 592 858 568"/>
-        <path class="ornate-border thin" d="M92 145 Q120 132 148 145 M852 145 Q880 132 908 145 M92 507 Q120 520 148 507 M852 507 Q880 520 908 507"/>
+            <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3d88b" />
+              <stop offset="50%" stop-color="#c99e44" />
+              <stop offset="100%" stop-color="#8b6923" />
+            </linearGradient>
 
-        <g class="celestial sun" aria-hidden="true" transform="translate(105 103)">
-          <circle r="23"/><path d="M0-39V-30 M0 30V39 M-39 0H-30 M30 0H39 M-28-28L-21-21 M21 21L28 28 M28-28L21-21 M-21 21L-28 28"/>
-          <circle r="11"/>
-        </g>
-        <g class="celestial moon" aria-hidden="true" transform="translate(895 103)">
-          <path d="M12-27 A30 30 0 1 0 22 28 A25 25 0 1 1 12-27Z"/>
-          <circle cx="-9" cy="-8" r="2.5"/><circle cx="-3" cy="10" r="2"/>
-        </g>
-        <text class="board-kicker" x="500" y="154">THE VEIL IS THIN</text>
+            <linearGradient id="ivoryFrameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#efe3c8" />
+              <stop offset="100%" stop-color="#cbb894" />
+            </linearGradient>
 
-        <g class="letter-field">
-          <text class="board-token word-token" data-token="YES" x="240" y="104">YES</text>
-          <text class="board-token word-token" data-token="NO" x="760" y="104">NO</text>
+            <radialGradient id="crystalLensGrad" cx="42%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#fff9e6" stop-opacity="0.16" />
+              <stop offset="65%" stop-color="#d4af37" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#f5d98a" stop-opacity="0.24" />
+            </radialGradient>
 
-          <text class="board-token" data-token="A" x="140" y="273">A</text><text class="board-token" data-token="B" x="200" y="256.1">B</text><text class="board-token" data-token="C" x="260" y="243.1">C</text><text class="board-token" data-token="D" x="320" y="234">D</text><text class="board-token" data-token="E" x="380" y="226.2">E</text><text class="board-token" data-token="F" x="440" y="222.3">F</text><text class="board-token" data-token="G" x="500" y="221">G</text><text class="board-token" data-token="H" x="560" y="222.3">H</text><text class="board-token" data-token="I" x="620" y="226.2">I</text><text class="board-token" data-token="J" x="680" y="234">J</text><text class="board-token" data-token="K" x="740" y="243.1">K</text><text class="board-token" data-token="L" x="800" y="256.1">L</text><text class="board-token" data-token="M" x="860" y="273">M</text>
-          <text class="board-token" data-token="N" x="140" y="364">N</text><text class="board-token" data-token="O" x="200" y="347.1">O</text><text class="board-token" data-token="P" x="260" y="334.1">P</text><text class="board-token" data-token="Q" x="320" y="325">Q</text><text class="board-token" data-token="R" x="380" y="317.2">R</text><text class="board-token" data-token="S" x="440" y="313.3">S</text><text class="board-token" data-token="T" x="500" y="312">T</text><text class="board-token" data-token="U" x="560" y="313.3">U</text><text class="board-token" data-token="V" x="620" y="317.2">V</text><text class="board-token" data-token="W" x="680" y="325">W</text><text class="board-token" data-token="X" x="740" y="334.1">X</text><text class="board-token" data-token="Y" x="800" y="347.1">Y</text><text class="board-token" data-token="Z" x="860" y="364">Z</text>
-          <text class="board-token number-token" data-token="1" x="200" y="455">1</text><text class="board-token number-token" data-token="2" x="266.6666666666667" y="455">2</text><text class="board-token number-token" data-token="3" x="333.33333333333337" y="455">3</text><text class="board-token number-token" data-token="4" x="400" y="455">4</text><text class="board-token number-token" data-token="5" x="466.66666666666663" y="455">5</text><text class="board-token number-token" data-token="6" x="533.3333333333334" y="455">6</text><text class="board-token number-token" data-token="7" x="600" y="455">7</text><text class="board-token number-token" data-token="8" x="666.6666666666667" y="455">8</text><text class="board-token number-token" data-token="9" x="733.3333333333333" y="455">9</text><text class="board-token number-token" data-token="0" x="800" y="455">0</text>
-          <text class="board-token goodbye-token" data-token="GOODBYE" x="500" y="559">GOODBYE</text>
-        </g>
+            <filter id="spiritGlow" x="-35%" y="-35%" width="170%" height="170%">
+              <feGaussianBlur stdDeviation="4.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
 
-        <g id="planchette" transform="translate(500, 559)" aria-label="Planchette pointer">
-          <path class="planchette-shadow" d="M0-76 C52-42 66 26 0 78 C-66 26-52-42 0-76Z"/>
-          <path class="planchette-body" d="M0-70 C47-38 60 22 0 70 C-60 22-47-38 0-70Z"/>
-          <path class="planchette-inlay" d="M0-55 C31-28 39 17 0 53 C-39 17-31-28 0-55Z"/>
-          <circle class="scrying-lens" r="24"/>
-          <circle class="lens-shine" cx="-7" cy="-8" r="7"/>
-          <path class="pointer-tip" d="M0-83 L-8-62 L8-62Z"/>
-        </g>
-      </svg>
+            <filter id="planchetteShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.72" />
+            </filter>
+          </defs>
+
+          <rect x="18" y="16" width="964" height="618" rx="34" fill="url(#ivoryFrameGrad)" />
+          <rect x="30" y="28" width="940" height="594" rx="26" fill="url(#mahoganyGrad)" stroke="#5c4228" stroke-width="3" />
+          <rect x="42" y="40" width="916" height="570" rx="20" fill="none" stroke="url(#brassGrad)" stroke-width="1.5" stroke-opacity="0.65" />
+
+          <g stroke="#4a3321" stroke-width="1.2" fill="none" opacity="0.42">
+            <path d="M 48 135 Q 260 118, 500 135 T 952 135" />
+            <path d="M 48 185 Q 290 202, 520 185 T 952 185" />
+            <path d="M 48 245 Q 240 228, 490 245 T 952 245" />
+            <path d="M 48 305 Q 310 322, 540 305 T 952 305" />
+            <path d="M 48 365 Q 260 348, 500 365 T 952 365" />
+            <path d="M 48 425 Q 280 442, 510 425 T 952 425" />
+            <path d="M 48 495 Q 250 478, 500 495 T 952 495" />
+          </g>
+
+          <g transform="translate(115, 102)" stroke="url(#brassGrad)" fill="none" opacity="0.85">
+            <circle cx="0" cy="0" r="18" stroke-width="2" />
+            <circle cx="0" cy="0" r="9" stroke-width="1.5" />
+            <line x1="0" y1="-29" x2="0" y2="-22" stroke-width="2" />
+            <line x1="0" y1="22" x2="0" y2="29" stroke-width="2" />
+            <line x1="-29" y1="0" x2="-22" y2="0" stroke-width="2" />
+            <line x1="22" y1="0" x2="29" y2="0" stroke-width="2" />
+            <line x1="-20" y1="-20" x2="-15" y2="-15" stroke-width="1.6" />
+            <line x1="15" y1="15" x2="20" y2="20" stroke-width="1.6" />
+            <line x1="20" y1="-20" x2="15" y2="-15" stroke-width="1.6" />
+            <line x1="-15" y1="15" x2="-20" y2="20" stroke-width="1.6" />
+          </g>
+
+          <g transform="translate(885, 102)" stroke="url(#brassGrad)" fill="none" opacity="0.85">
+            <path d="M 8 -20 A 22 22 0 1 0 8 20 A 16 16 0 1 1 8 -20 Z" stroke-width="2" />
+            <circle cx="13" cy="-3" r="2" fill="#d4af37" />
+          </g>
+
+          <path d="M 72 520 Q 65 568, 128 566" stroke="url(#brassGrad)" stroke-width="1.8" fill="none" opacity="0.6" />
+          <path d="M 928 520 Q 935 568, 872 566" stroke="url(#brassGrad)" stroke-width="1.8" fill="none" opacity="0.6" />
+
+          <text x="500" y="156" text-anchor="middle" class="board-motto">THE VEIL IS THIN</text>
+
+          <text x="240" y="104" text-anchor="middle" dominant-baseline="middle" class="board-token board-word" data-token="YES">YES</text>
+          <text x="760" y="104" text-anchor="middle" dominant-baseline="middle" class="board-token board-word" data-token="NO">NO</text>
+
+          <g class="board-letters">
+            <text x="140" y="273" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="A">A</text>
+            <text x="200" y="258" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="B">B</text>
+            <text x="260" y="245" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="C">C</text>
+            <text x="320" y="234" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="D">D</text>
+            <text x="380" y="226" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="E">E</text>
+            <text x="440" y="221" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="F">F</text>
+            <text x="500" y="219" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="G">G</text>
+            <text x="560" y="221" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="H">H</text>
+            <text x="620" y="226" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="I">I</text>
+            <text x="680" y="234" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="J">J</text>
+            <text x="740" y="245" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="K">K</text>
+            <text x="800" y="258" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="L">L</text>
+            <text x="860" y="273" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="M">M</text>
+          </g>
+
+          <g class="board-letters">
+            <text x="140" y="364" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="N">N</text>
+            <text x="200" y="349" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="O">O</text>
+            <text x="260" y="336" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="P">P</text>
+            <text x="320" y="325" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="Q">Q</text>
+            <text x="380" y="317" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="R">R</text>
+            <text x="440" y="312" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="S">S</text>
+            <text x="500" y="310" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="T">T</text>
+            <text x="560" y="312" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="U">U</text>
+            <text x="620" y="317" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="V">V</text>
+            <text x="680" y="325" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="W">W</text>
+            <text x="740" y="336" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="X">X</text>
+            <text x="800" y="349" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="Y">Y</text>
+            <text x="860" y="364" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="Z">Z</text>
+          </g>
+
+          <g class="board-numbers">
+            <text x="200" y="455" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="1">1</text>
+            <text x="267" y="455" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="2">2</text>
+            <text x="333" y="455" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="3">3</text>
+            <text x="400" y="455" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="4">4</text>
+            <text x="467" y="455" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="5">5</text>
+            <text x="533" y="455" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="6">6</text>
+            <text x="600" y="455" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="7">7</text>
+            <text x="667" y="455" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="8">8</text>
+            <text x="733" y="455" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="9">9</text>
+            <text x="800" y="455" text-anchor="middle" dominant-baseline="middle" class="board-token" data-token="0">0</text>
+          </g>
+
+          <text x="500" y="566" text-anchor="middle" dominant-baseline="middle" class="board-token board-goodbye" data-token="GOODBYE">GOODBYE</text>
+
+          <g id="planchette" transform="translate(500, 506)" filter="url(#planchetteShadow)">
+            <path
+              fill-rule="evenodd"
+              d="M 0 -58 C 28 -28, 44 -4, 42 22 C 40 44, 22 56, 0 56 C -22 56, -40 44, -42 22 C -44 -4, -28 -28, 0 -58 Z M 0 -24 A 26 26 0 1 0 0 28 A 26 26 0 1 0 0 -24 Z"
+              fill="url(#ivoryFrameGrad)"
+              fill-opacity="0.88"
+              stroke="url(#brassGrad)"
+              stroke-width="2.5"
+            />
+            <path
+              d="M 0 -48 C 22 -24, 34 -4, 33 19 C 31 36, 17 46, 0 46 C -17 46, -31 36, -33 19 C -34 -4, -22 -24, 0 -48 Z"
+              fill="none"
+              stroke="#7c5b22"
+              stroke-width="1"
+              stroke-opacity="0.65"
+            />
+            <circle cx="0" cy="2" r="26" fill="url(#crystalLensGrad)" stroke="url(#brassGrad)" stroke-width="2.2" />
+            <line x1="0" y1="-24" x2="0" y2="-17" stroke="#f3d88b" stroke-width="1.4" />
+            <line x1="0" y1="21" x2="0" y2="28" stroke="#f3d88b" stroke-width="1.4" />
+            <line x1="-26" y1="2" x2="-19" y2="2" stroke="#f3d88b" stroke-width="1.4" />
+            <line x1="19" y1="2" x2="26" y2="2" stroke="#f3d88b" stroke-width="1.4" />
+            <polygon points="0,-54 5,-42 0,-45 -5,-42" fill="#f3d88b" />
+          </g>
+        </svg>
+      </div>
     </section>
 
-    <section class="console-panel" aria-label="SQLite console">
-      <div class="console-heading">
+    <!-- RIGHT PANEL: SQLITE SÉANCE CONSOLE -->
+    <section class="panel console-panel" aria-label="SQLite Séance Console">
+      <div class="console-header">
         <p class="eyebrow">BROWSER-BOUND NECROMANCY</p>
-        <h2>SQLite Séance Console</h2>
+        <h2 class="console-title">SQLite Séance Console</h2>
       </div>
-      <div class="dataset-controls">
-        <button id="btn-load-sample" class="primary-button" type="button">Summon Haunted Lab DB</button>
-        <label class="file-button" for="csv-upload">Offer CSV<span>↟</span></label>
-        <input id="csv-upload" type="file" accept=".csv" hidden>
-        <span id="active-table-name" class="table-indicator">NO TABLE SUMMONED</span>
+
+      <div class="dataset-actions">
+        <button id="btn-load-sample" type="button" class="btn-brass">Summon Haunted Lab DB</button>
+        <label for="csv-upload" class="btn-outline file-upload-label">
+          Offer CSV &uarr;
+          <input id="csv-upload" type="file" accept=".csv,text/csv" hidden />
+        </label>
       </div>
-      <div id="schema-badges" class="schema-badges" aria-label="Active schema"></div>
-      <div id="preset-queries" class="preset-queries" aria-label="Preset queries"></div>
 
-      <label class="editor-label" for="sql-editor">QUERY INCANTATION</label>
-      <textarea id="sql-editor" rows="5" spellcheck="false" placeholder="SELECT * FROM haunted_lab WHERE resolved = 0;"></textarea>
-      <button id="btn-run-sql" class="primary-button run-button" type="button">Consult the Spirits <span>(Ctrl+Enter)</span></button>
+      <div class="active-meta">
+        <span id="active-table-name" class="table-pill">ACTIVE: none &bull; 0 ROWS</span>
+      </div>
 
-      <aside id="diagnostic-warnings" class="diagnostic-warnings" aria-live="polite">
-        <strong>THE VEIL AWAITS</strong><span>Load a dataset, then consult the spirits.</span>
-      </aside>
-      <div id="results-container" class="results-container" tabindex="0" aria-label="SQL query results">
-        <p class="empty-results">No spectral results yet.</p>
+      <div id="schema-badges" class="schema-badges" aria-label="Table Schema Columns"></div>
+
+      <div class="preset-section">
+        <span class="micro-label">1-CLICK JUDGE INCANTATIONS</span>
+        <div id="preset-queries" class="preset-chips">
+          <button
+            type="button"
+            class="chip-btn active"
+            data-preset-role="anomalies"
+            data-sql="SELECT * FROM haunted_lab WHERE resolved = 0;"
+          >
+            Unresolved Anomalies
+          </button>
+          <button
+            type="button"
+            class="chip-btn"
+            data-preset-role="averages"
+            data-sql="SELECT room_code, ROUND(AVG(temperature_c), 1) AS avg_temp FROM haunted_lab GROUP BY room_code;"
+          >
+            Room Averages
+          </button>
+          <button
+            type="button"
+            class="chip-btn chip-danger"
+            data-preset-role="forbidden"
+            data-sql="DROP TABLE haunted_lab;"
+          >
+            Forbidden Ritual
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-group">
+        <label for="sql-editor" class="micro-label">QUERY INCANTATION</label>
+        <textarea
+          id="sql-editor"
+          rows="4"
+          spellcheck="false"
+          placeholder="SELECT * FROM haunted_lab WHERE resolved = 0;"
+        >SELECT * FROM haunted_lab WHERE resolved = 0;</textarea>
+      </div>
+
+      <button id="btn-run-sql" type="button" class="btn-brass btn-execute">
+        Consult the Spirits <span class="shortcut-hint">(Ctrl+Enter)</span>
+      </button>
+
+      <div id="diagnostic-warnings" class="diagnostic-box" role="status" aria-live="polite"></div>
+
+      <div class="results-wrapper">
+        <div class="results-header-bar">
+          <span class="micro-label">SPIRIT MANIFESTATION &amp; QUERY RESULTS</span>
+          <span id="result-row-count" class="result-count-pill">0 rows</span>
+        </div>
+        <div id="results-container" class="results-scroll">
+          <p class="empty-state">Summon a dataset or cast a SQL query to commune with the database.</p>
+        </div>
       </div>
     </section>
   </main>
