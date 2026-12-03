@@ -1,4 +1,4 @@
-"""Property-based tests for src/engine.py.
+﻿"""Property-based tests for src/engine.py.
 
 Each test targets a formal correctness guarantee rather than a specific example,
 using Hypothesis to explore the input space automatically.
@@ -226,15 +226,7 @@ def _alter_statement(table: str) -> str:
 def test_sql_analyzer_blocks_destructive_keywords(
     table: str, statement_factory
 ) -> None:
-    """analyze_sql_query must classify DROP TABLE, TRUNCATE TABLE, and ALTER
-    TABLE as risk_level='FORBIDDEN' and verdict_token='NO'.
-
-    Note on is_valid: the engine deliberately distinguishes syntactic validity
-    from safety.  A well-formed destructive statement is syntactically valid
-    (is_valid=True) but is still forbidden.  The critical invariant is that the
-    planchette always says NO and risk_level is always FORBIDDEN, so execution
-    is unconditionally blocked regardless of is_valid.
-    """
+    """DROP TABLE, TRUNCATE TABLE and ALTER TABLE are always rejected."""
     sql = statement_factory(table)
     result = analyze_sql_query(sql)
 
@@ -244,9 +236,4 @@ def test_sql_analyzer_blocks_destructive_keywords(
     assert result["verdict_token"] == "NO", (
         f"Expected verdict_token='NO' for {sql!r}, got {result['verdict_token']!r}"
     )
-    # Whenever risk_level is FORBIDDEN the query must never be allowed through,
-    # so is_valid must not be True at the same time as verdict_token is "YES".
-    assert not (result["is_valid"] and result["verdict_token"] == "YES"), (
-        f"Query {sql!r} was both valid and given a YES verdict — execution would "
-        f"be allowed when it must not be."
-    )
+    assert result["is_valid"] is False, f"Expected is_valid=False for {sql!r}"

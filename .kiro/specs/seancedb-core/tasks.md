@@ -6,7 +6,7 @@ Implement the full SéanceDB stack in six incremental steps: Python environment 
 
 ## Tasks
 
-- [ ] 1. Python environment and sample data
+- [x] 1. Python environment and sample data
   - Create a virtual environment targeting Python 3.11+.
   - Create `requirements.txt` listing `fastapi`, `uvicorn[standard]`, `python-multipart`, `hypothesis`, `pytest`, `httpx`, and `pytest-asyncio`.
   - Create `data/haunted_university_server_room.csv` with columns `server_id` (INTEGER), `name` (TEXT), `cpu_cores` (INTEGER), `ram_gb` (REAL), `is_haunted` (INTEGER) and at least 10 realistic rows.
@@ -46,19 +46,19 @@ Implement the full SéanceDB stack in six incremental steps: Python environment 
     - _Requirements: 3.1, 3.2, 3.3_
 
 - [ ] 3. Write property-based and unit tests in `tests/test_properties.py`
-  - [ ]* 3.1 Property 1 — Schema Preservation
+  - [x]* 3.1 Property 1 — Schema Preservation
     - **Property 1: Schema Preservation**
     - **Validates: Requirements 1.1, 1.3, 1.4**
     - Strategy: use `hypothesis` to generate a rectangular list of string cells with N ≥ 1 columns and M ≥ 0 rows; build a matching header list; construct a CSV string; call `parse_csv_content` then `infer_csv_schema`; assert column descriptor count == N, `row_count` == M, and all types are in `{"INTEGER", "REAL", "TEXT"}`.
     - Run with `@settings(max_examples=100)`.
 
-  - [ ]* 3.2 Property 2 — Coordinate Boundedness and Terminal GOODBYE
+  - [x]* 3.2 Property 2 — Coordinate Boundedness and Terminal GOODBYE
     - **Property 2: Coordinate Boundedness and Terminal GOODBYE**
     - **Validates: Requirements 3.2, 3.3**
     - Strategy: generate arbitrary Unicode text strings; call `text_to_board_path`; assert every `x` and `y` is in `[0.0, 100.0]` and the final element's `token` is `"GOODBYE"`.
     - Run with `@settings(max_examples=100)`.
 
-  - [ ]* 3.3 Property 3 — Verdict Consistency
+  - [x]* 3.3 Property 3 — Verdict Consistency
     - **Property 3: Verdict Consistency**
     - **Validates: Requirements 2.1, 2.4, 2.5**
     - Strategy: generate SQL strings containing at least one of DROP/TRUNCATE/ALTER/ATTACH (by concatenation); assert `risk_level == "FORBIDDEN"` and `verdict == "GOODBYE"`. Use `""` as a fixed example asserting CAUTION/NO. Generate non-empty non-destructive strings and assert `risk_level` ∈ `{"SAFE", "CAUTION"}` and `verdict` ∈ `{"YES", "NO"}`.
@@ -74,16 +74,16 @@ Implement the full SéanceDB stack in six incremental steps: Python environment 
   - Run `pytest tests/` and confirm all property and unit tests pass. Resolve any failures before proceeding.
 
 - [ ] 5. Implement `main.py` FastAPI routes
-  - [ ] 5.1 `POST /api/parse-csv`
+  - [x] 5.1 `POST /api/parse-csv`
     - Accept multipart file upload; read content as UTF-8 text; call `parse_csv_content` then `infer_csv_schema`; return column names, inferred types, and row count.
     - Return HTTP 422 on `ValueError` from the engine.
     - _Requirements: 1.1, 1.2, 1.3, 1.4_
 
-  - [ ] 5.2 `POST /api/diagnose`
+  - [x] 5.2 `POST /api/diagnose`
     - Accept a JSON body with a `sql` field; call `analyze_sql_query` then `text_to_board_path` on the verdict token; return risk level, verdict, issues list, and board waypoints.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3_
 
-  - [ ] 5.3 `GET /api/sample-dataset`
+  - [x] 5.3 `GET /api/sample-dataset`
     - Serve `data/haunted_university_server_room.csv` as `text/csv`.
     - Return HTTP 500 with a plain error message if the file is missing.
     - _Requirements: 4.2_
@@ -98,18 +98,18 @@ Implement the full SéanceDB stack in six incremental steps: Python environment 
     - _Requirements: 1.1, 2.5, 4.2_
 
 - [ ] 6. Build `static/index.html`, `static/app.js`, and `static/style.css`
-  - [ ] 6.1 `static/index.html` — Ouija board shell
+  - [x] 6.1 `static/index.html` — Ouija board shell
     - Create the HTML page with an SVG Ouija board; position all Board_Tokens at their `BOARD_COORDS` percentage coordinates; include the Planchette SVG element; add a CSV upload input, a SQL textarea, a "Run Query" button, a "Load Haunted Dataset" button, and a results pane.
     - _Requirements: 4.1, 5.1_
 
-  - [ ] 6.2 `static/app.js` — sql.js, CSV upload, SQL execution
+  - [x] 6.2 `static/app.js` — sql.js, CSV upload, SQL execution
     - Load `sql.js` via CDN on page load.
     - On CSV upload: POST file to `/api/parse-csv`, use the returned schema to `CREATE TABLE` and `INSERT` all rows into the in-browser SQLite instance.
     - On "Load Haunted Dataset": GET `/api/sample-dataset`, treat the CSV response identically to a manual upload.
     - On "Run Query": POST SQL to `/api/diagnose`; execute the query client-side via sql.js only if `risk_level != "FORBIDDEN"`; display results in the results pane.
     - _Requirements: 4.1, 4.2_
 
-  - [ ] 6.3 `static/app.js` — Planchette animation
+  - [x] 6.3 `static/app.js` — Planchette animation
     - After receiving waypoints from `/api/diagnose`, iterate each `{"token", "x", "y"}`; set the Planchette SVG's CSS `left` and `top` to `x%` and `y%`; use `requestAnimationFrame` or CSS transitions for smooth movement.
     - _Requirements: 5.1_
 
@@ -119,7 +119,7 @@ Implement the full SéanceDB stack in six incremental steps: Python environment 
     - Play the tone in sync with the Planchette arriving at each waypoint.
     - _Requirements: 5.2_
 
-  - [ ] 6.5 `static/style.css` — occult theme
+  - [x] 6.5 `static/style.css` — occult theme
     - Apply a dark occult visual theme: dark background, aged-parchment or candlelit colour palette, serif fonts for board text, smooth Planchette transition styling.
     - _Requirements: 5.1_
 
